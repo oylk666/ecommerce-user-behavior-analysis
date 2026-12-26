@@ -246,9 +246,9 @@ def _time(add, result: dict, settings: Settings) -> None:
         zh, en = day_range(episode["start"], episode["end"])
         ratio = episode["ratio"]
         title = (
-            (f"{zh}的订单是平时的 {ratio:.1f} 倍", f"Orders on {en} were {ratio:.1f} times normal")
+            (f"{zh}的购买会话是平时的 {ratio:.1f} 倍", f"Purchase sessions on {en} were {ratio:.1f} times normal")
             if ratio > 1
-            else (f"{zh}的订单只有平时的 {percent(ratio)}", f"Orders on {en} were only {percent(ratio)} of normal")
+            else (f"{zh}的购买会话只有平时的 {percent(ratio)}", f"Purchase sessions on {en} were only {percent(ratio)} of normal")
         )
         add(
             "finding",
@@ -273,8 +273,8 @@ def _time(add, result: dict, settings: Settings) -> None:
             "finding",
             "time",
             (
-                f"近 {days} 天订单{more[0]} {percent(abs(growth))}，去掉异常日后{rest[0]} {percent(abs(normal))}",
-                f"Orders are {more[1]} {percent(abs(growth))} over {days} days, but {rest[1]} {percent(abs(normal))} without the unusual days",
+                f"近 {days} 天购买会话{more[0]} {percent(abs(growth))}，去掉异常日后{rest[0]} {percent(abs(normal))}",
+                f"Purchase sessions are {more[1]} {percent(abs(growth))} over {days} days, but {rest[1]} {percent(abs(normal))} without the unusual days",
             ),
             (
                 f"和再往前 {days} 天相比。异常日是 {'、'.join(zh for zh, _ in named)}。",
@@ -292,8 +292,8 @@ def _time(add, result: dict, settings: Settings) -> None:
             "finding",
             "time",
             (
-                f"下单高峰在 {span}，占全天订单的 {percent(hours['peak_share'])}",
-                f"Orders peak at {span}, with {percent(hours['peak_share'])} of the day's orders",
+                f"下单高峰在 {span}，占全天购买会话的 {percent(hours['peak_share'])}",
+                f"Purchase sessions peak at {span}, with {percent(hours['peak_share'])} of the day's purchase sessions",
             ),
             (
                 f"如果各小时一样多，这 3 小时只会占 12.5%（{p_text(hours['p'])}）。",
@@ -307,7 +307,7 @@ def _time(add, result: dict, settings: Settings) -> None:
             "time",
             ("看不出下单的小时规律", "No hourly pattern in orders"),
             (
-                f"订单在 24 小时里的起伏没有达到显著水平（{p_text(hours['p'])}）。",
+                f"购买会话在 24 小时里的起伏没有达到显著水平（{p_text(hours['p'])}）。",
                 f"The ups and downs over 24 hours are not significant ({p_text(hours['p'])}).",
             ),
         )
@@ -368,7 +368,7 @@ def _customers(add, result: dict, settings: Settings) -> None:
         past = sum(r["later"]["users"] for r in buyers)
         average = sum(r["later"]["rate"] * r["later"]["users"] for r in buyers) / past
         value = top["revenue_share"] if top["revenue_share"] is not None else top["order_share"]
-        what = ("销售额", "revenue") if top["revenue_share"] is not None else ("订单", "orders")
+        what = ("销售额", "revenue") if top["revenue_share"] is not None else ("购买会话", "orders")
         days = segments["horizon_days"]
         add(
             "finding",
@@ -421,13 +421,13 @@ def _model(add, model: dict) -> None:
             "finding",
             "model",
             (
-                f"联系得分最高的 10% 用户，能覆盖 {percent(chosen['top10_captured'])} 的未来买家",
-                f"The top 10% of users by score include {percent(chosen['top10_captured'])} of future buyers",
+                f"在此前 {model['lookback_days']} 天活跃的用户中，评分前 10% 覆盖了该组 {percent(chosen['top10_captured'])} 的买家",
+                f"Among users active in the prior {model['lookback_days']} days, the top 10% by score included {percent(chosen['top10_captured'])} of buyers in that group",
             ),
             (
-                f"AUC {chosen['auc']:.2f}（95% 区间 {interval}），在模型没见过的最后 {model['horizon_days']} 天上测得。"
+                f"同期全部买家 {model['all_test_buyers']:,} 人。测试组共 {model['test_users']:,} 人，其中 {model['test_buyers']:,} 人购买。AUC {chosen['auc']:.2f}（95% 区间 {interval}），在模型没见过的最后 {model['horizon_days']} 天上测得。"
                 f"只按未付款商品数和最近访问排序，能覆盖 {percent(rule['top10_captured'])}。{verdict[0]}。",
-                f"AUC {chosen['auc']:.2f} (95% interval {interval}), measured on the last {model['horizon_days']} days, which the model never saw. "
+                f"Of {model['all_test_buyers']:,} buyers overall, the test group included {model['test_buyers']:,} buyers among {model['test_users']:,} users. AUC {chosen['auc']:.2f} (95% interval {interval}), measured on the last {model['horizon_days']} days, which the model never saw. "
                 f"Sorting by unpaid items and latest visit finds {percent(rule['top10_captured'])}. {verdict[1]}.",
             ),
             ("得分在 users.csv 里，可以直接导出名单。", "The scores are in users.csv, ready to use as a contact list."),

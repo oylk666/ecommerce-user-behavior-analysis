@@ -1,0 +1,147 @@
+{
+  "events": [
+    884292.0,
+    884292,
+    true
+  ],
+  "users": [
+    407283.0,
+    407283,
+    true
+  ],
+  "views": [
+    792917.0,
+    792917,
+    true
+  ],
+  "buyers": [
+    21304.0,
+    21304,
+    true
+  ],
+  "purchases": [
+    37343.0,
+    37343,
+    true
+  ],
+  "sessions": [
+    504679.0,
+    504679,
+    true
+  ],
+  "orders": [
+    24506.0,
+    24506,
+    true
+  ],
+  "repeat_buyers": [
+    2457.0,
+    2457,
+    true
+  ],
+  "revenue": [
+    5125113.92,
+    5125113.92,
+    true
+  ],
+  "source_purchase_sessions": [
+    24348.0,
+    24348,
+    true
+  ],
+  "missing_purchase_sessions": [
+    0.0,
+    0,
+    true
+  ],
+  "viewed": [
+    532888.0,
+    532888,
+    true
+  ],
+  "intent": [
+    42537.0,
+    42537,
+    true
+  ],
+  "bought_after_intent": [
+    21225.0,
+    21225,
+    true
+  ],
+  "bought_directly": [
+    888.0,
+    888,
+    true
+  ],
+  "D1 users": [
+    389575.0,
+    389575,
+    true
+  ],
+  "D1 rate": [
+    0.03098248090868254,
+    0.03098248090868254,
+    true
+  ],
+  "D7 users": [
+    375596.0,
+    375596,
+    true
+  ],
+  "D7 rate": [
+    0.0049521294156487285,
+    0.0049521294156487285,
+    true
+  ],
+  "D30 users": [
+    316316.0,
+    316316,
+    true
+  ],
+  "D30 rate": [
+    0.001021130767966211,
+    0.001021130767966211,
+    true
+  ],
+  "export ids": [
+    0.0,
+    0,
+    true
+  ],
+  "export rows": [
+    407283.0,
+    407283,
+    true
+  ],
+  "export orders": [
+    24506.0,
+    24506,
+    true
+  ],
+  "segment users": [
+    407283.0,
+    407283,
+    true
+  ],
+  "all test buyers": [
+    1025.0,
+    1025,
+    true
+  ],
+  "model users": [
+    75926.0,
+    75926,
+    true
+  ],
+  "model buyers": [
+    127.0,
+    127,
+    true
+  ],
+  "rule auc": [
+    0.7946873169435992,
+    0.7946873169435993,
+    true
+  ]
+}

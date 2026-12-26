@@ -198,7 +198,10 @@ function headline(r) {
         fill(t.recent, { days: o.recent.days, change: Math.abs(change) < 0.005 ? t.unchanged : format.signed(change) })),
       h("small", {}, fill(meaning, { gap: r.meta.session_gap_minutes })));
   }));
-  return [strip, o.recent && h("p", { class: "quiet" }, fill(t.recentNote, { days: o.recent.days }))];
+  const source = o.source_purchase_sessions != null && h("p", { class: "quiet" }, fill(t.sourceSessions, {
+    count: format.count(o.source_purchase_sessions), missing: format.count(o.missing_purchase_sessions), gap: r.meta.session_gap_minutes,
+  }));
+  return [strip, source, o.recent && h("p", { class: "quiet" }, fill(t.recentNote, { days: o.recent.days }))];
 }
 
 function findings(r) {

@@ -4,6 +4,14 @@ English | [中文](README.zh-CN.md)
 
 This project turns a log of views, carts, favorites and purchases into findings you can check. It cleans the data, computes every metric in SQL, reports a pattern only if it passes a statistical test, predicts who will buy next, and shows it all in an interactive dashboard that also works offline.
 
+## Validation on real retail events
+
+[Full validation and reproduction steps](validation/README.md) · [Offline dashboard](validation/dashboard.html) · [Weekly scores](validation/backtest.json)
+
+We processed all 885,129 events from [an electronics store](https://www.kaggle.com/datasets/mkechinov/ecommerce-events-history-in-electronics-store), covering 407,283 users. All 29 independent checks passed. Across three consecutive weekly holdouts, the selected model scored **0.839–0.899 ROC AUC**, beating the rule each week.
+
+In the final week, 127 of 1,025 buyers had been active in the preceding 28 days. The highest-scoring 10% of eligible users captured 67.72% of those 127 buyers, about 8.39% of all buyers. The examples below use simulated data.
+
 ![Dashboard: of 1,000 product views, 27 end in a purchase](figures/dashboard-en.png)
 
 **Just want to look?** Download [`docs/index.html`](docs/index.html) and open it in a browser. Nothing to install.
@@ -34,7 +42,7 @@ The dashboard has filters for dates and categories, accepts your own CSV, and ex
 | Which categories convert well or badly? | Intervals per category, adjusted for 15 comparisons | Women's wear 45% of average, pet supplies 2.0 times |
 | Do new users come back? | Day-N and weekly cohort retention | 20% the next day, 10% on day 7 |
 | Which customers matter most? | RFM segments, backtested on later orders | 22% of buyers bring in 49% of revenue |
-| Who will buy in the next 7 days? | Logistic regression and gradient boosting, split by time | The top 10% of users include 41% of buyers; a simple rule finds 37% |
+| Who will buy in the next 7 days? | Logistic regression and gradient boosting, split by time | Among recently active users, the top 10% include 41% of buyers; a simple rule finds 37% |
 
 ## Why the findings can be trusted
 
@@ -99,7 +107,7 @@ pip install -r requirements-dev.txt
 pytest
 ```
 
-69 tests check the metrics on a log small enough to count by hand, against a second implementation, and on data with and without patterns. They also check that the model never sees the future. Tested with Python 3.11 and 3.13, pandas 2.2 and 3.0.
+70 tests check the metrics on a log small enough to count by hand, against a second implementation, and on data with and without patterns. They also check that the model never sees the future. Tested with Python 3.11 and 3.13, pandas 2.2 and 3.0.
 
 ## Limits
 

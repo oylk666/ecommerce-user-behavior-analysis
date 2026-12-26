@@ -1,0 +1,125 @@
+[
+  {
+    "end": "2021-02-14",
+    "all_buyers": 1170,
+    "test_users": 77909,
+    "test_buyers": 129,
+    "chosen": "logistic",
+    "models": [
+      {
+        "name": "rule",
+        "auc": 0.7435012986339925,
+        "auc_low": 0.6956441777219073,
+        "auc_high": 0.7913584195460777,
+        "average_precision": 0.015269517954902674,
+        "top10_captured": 0.4416,
+        "top10_lift": 4.4159999999999995
+      },
+      {
+        "name": "logistic",
+        "auc": 0.8391947273267275,
+        "auc_low": 0.7989852838090152,
+        "auc_high": 0.8794041708444398,
+        "average_precision": 0.03382821054496924,
+        "top10_captured": 0.6216,
+        "top10_lift": 6.216
+      },
+      {
+        "name": "boosting",
+        "auc": 0.8588596638102699,
+        "auc_low": 0.8229972752826172,
+        "auc_high": 0.8947220523379226,
+        "average_precision": 0.03863505569721407,
+        "top10_captured": 0.6667,
+        "top10_lift": 6.666999999999999
+      }
+    ],
+    "beats_rule": {
+      "difference": 0.095693428692735,
+      "low": 0.06742277166671432,
+      "high": 0.1239640857187557
+    }
+  },
+  {
+    "end": "2021-02-21",
+    "all_buyers": 1185,
+    "test_users": 76990,
+    "test_buyers": 135,
+    "chosen": "boosting",
+    "models": [
+      {
+        "name": "rule",
+        "auc": 0.7784390518942598,
+        "auc_low": 0.7342704850338203,
+        "auc_high": 0.8226076187546992,
+        "average_precision": 0.019024546477201906,
+        "top10_captured": 0.476,
+        "top10_lift": 4.76
+      },
+      {
+        "name": "logistic",
+        "auc": 0.8746950124934642,
+        "auc_low": 0.8412505721532032,
+        "auc_high": 0.9081394528337251,
+        "average_precision": 0.0571980415080009,
+        "top10_captured": 0.6761,
+        "top10_lift": 6.761
+      },
+      {
+        "name": "boosting",
+        "auc": 0.8988508904454516,
+        "auc_low": 0.8685133852739817,
+        "auc_high": 0.9291883956169216,
+        "average_precision": 0.060044791629129464,
+        "top10_captured": 0.7259,
+        "top10_lift": 7.2589999999999995
+      }
+    ],
+    "beats_rule": {
+      "difference": 0.12041183855119186,
+      "low": 0.08446702919282112,
+      "high": 0.1563566479095626
+    }
+  },
+  {
+    "end": "2021-02-28",
+    "all_buyers": 1025,
+    "test_users": 75926,
+    "test_buyers": 127,
+    "chosen": "boosting",
+    "models": [
+      {
+        "name": "rule",
+        "auc": 0.7946873169435993,
+        "auc_low": 0.7522048007019404,
+        "auc_high": 0.8371698331852582,
+        "average_precision": 0.019034139430046837,
+        "top10_captured": 0.4962,
+        "top10_lift": 4.962
+      },
+      {
+        "name": "logistic",
+        "auc": 0.8578666350593823,
+        "auc_low": 0.8222909136317992,
+        "auc_high": 0.8934423564869655,
+        "average_precision": 0.05951052842541106,
+        "top10_captured": 0.6249,
+        "top10_lift": 6.249
+      },
+      {
+        "name": "boosting",
+        "auc": 0.8728609117794232,
+        "auc_low": 0.8383035107793692,
+        "auc_high": 0.9074183127794772,
+        "average_precision": 0.05515510448172007,
+        "top10_captured": 0.6772,
+        "top10_lift": 6.772
+      }
+    ],
+    "beats_rule": {
+      "difference": 0.07817359483582387,
+      "low": 0.04150000656713781,
+      "high": 0.11484718310450992
+    }
+  }
+]

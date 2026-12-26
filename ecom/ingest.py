@@ -205,7 +205,7 @@ def _read(
             "timestamp": "event_time",
             "price": "price",
         }
-        options["dtype"] = {found[c]: "string" for c in ("category_id",) if c in found}
+        options["dtype"] = {found[c]: "string" for c in ("category_id", "user_session") if c in found}
         for chunk in _read_csv(path, report, **options):
             out = pd.DataFrame(
                 {name: chunk[found[source]] if source in found else None for name, source in mapping.items()}
@@ -213,7 +213,9 @@ def _read(
             code = chunk[found["category_code"]] if "category_code" in found else None
             ids = chunk[found["category_id"]] if "category_id" in found else None
             out["category_id"] = ids if code is None else code.astype("string").fillna(ids)
-            yield out.reindex(columns=COLUMNS)
+            if "user_session" in found:
+                out["source_session"] = chunk[found["user_session"]].str.strip().replace("", pd.NA)
+            yield out
         return
 
     mapping = {}
@@ -385,6 +387,7 @@ def _finish(events: pd.DataFrame) -> pd.DataFrame:
     first_day = time.min().normalize()
     return pd.DataFrame(
         {
+            **({"source_session": events["source_session"]} if "source_session" in events else {}),
             "event_id": np.arange(1, len(events) + 1),
             "user_id": events["user_id"],
             "item_id": events["item_id"],

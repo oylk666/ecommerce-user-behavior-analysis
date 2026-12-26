@@ -100,6 +100,9 @@ def test_training_ends_before_the_test_period(demo_result):
 
 def test_model_is_calibrated_and_compared_with_the_rule(demo_result):
     m = demo_result[0]["model"]
+    finding = next(i for i in demo_result[0]["insights"] if "by score" in i["title"]["en"])
+    assert f"{m['lookback_days']} 天活跃" in finding["title"]["zh"]
+    assert f"{m['test_buyers']:,} buyers" in finding["detail"]["en"]
     for group in m["calibration"]:
         assert group["predicted"] == pytest.approx(group["actual"], abs=0.03)
     assert {row["name"] for row in m["models"]} == {"rule", "logistic", "boosting"}

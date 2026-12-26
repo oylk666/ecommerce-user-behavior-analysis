@@ -105,3 +105,27 @@ def test_command_line(tmp_path, capsys):
     assert "99% 的购买找不到先前的浏览" in capsys.readouterr().out
     assert main(["run", str(tmp_path / "nowhere.csv"), "--lang", "en"]) == 2
     assert "File not found" in capsys.readouterr().err
+
+
+def test_source_sessions_and_revenue_precision(tmp_path):
+    from ecom.ingest import load_events
+    from ecom.pipeline import analyze
+
+    path = tmp_path / "source.csv"
+    path.write_text(
+        "event_time,event_type,product_id,category_id,price,user_id,user_session\n"
+        "2021-01-01 00:00:00 UTC,view,1,2,1,1,01\n"
+        "2021-01-01 00:01:00 UTC,purchase,1,2,5125110.12,1,01\n"
+        "2021-01-01 00:02:00 UTC,purchase,2,2,1.10,1,1\n"
+        "2021-01-01 00:03:00 UTC,purchase,3,2,1.20,1,\n"
+        "2021-01-01 00:04:00 UTC,purchase,4,2,1.50,2,01\n"
+    )
+    result, users = analyze(*load_events(path))
+    report.write(tmp_path, [{"id": "source", "result": result}], users)
+    data = json.loads((tmp_path / "analysis.json").read_text())
+    overview = data["overview"]
+    assert overview["orders"] == 2
+    assert overview["source_purchase_sessions"] == 3
+    assert overview["missing_purchase_sessions"] == 1
+    assert overview["revenue"] == 5125113.92
+    assert data["trends"]["daily"]["revenue"] == [5125113.92]

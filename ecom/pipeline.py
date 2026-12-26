@@ -49,6 +49,14 @@ def analyze(
         }
     finally:
         store.close()
+    if "source_session" in events:
+        purchased = events.loc[events["behavior_type"] == "purchase", ["user_id", "source_session"]]
+        result["overview"]["source_purchase_sessions"] = len(purchased.dropna().drop_duplicates())
+        result["overview"]["missing_purchase_sessions"] = int(purchased["source_session"].isna().sum())
+    if prediction["status"] == "ok":
+        test_start = result["meta"]["days"] - prediction["horizon_days"]
+        targets = (events["day_idx"] >= test_start) & (events["behavior_type"] == "purchase")
+        prediction["all_test_buyers"] = events.loc[targets, "user_id"].nunique()
     for row in segment_summary["rows"]:
         row["name"] = dict(zip(("zh", "en"), insights.SEGMENT_NAMES[row["key"]], strict=True))
     result["insights"] = insights.build(result, quality, settings)
@@ -59,7 +67,7 @@ def analyze(
 
 
 def plain(value):
-    """Turn numpy values into plain Python, NaN into None, and shorten long decimals."""
+    """Turn numpy values into plain Python, NaN into None, and preserve numeric precision."""
     if isinstance(value, dict):
         return {str(key): plain(item) for key, item in value.items()}
     if isinstance(value, (list, tuple, np.ndarray)):
@@ -69,5 +77,5 @@ def plain(value):
     if isinstance(value, (int, np.integer)):
         return int(value)
     if isinstance(value, (float, np.floating)):
-        return None if not math.isfinite(value) else float(f"{value:.6g}")
+        return None if not math.isfinite(value) else float(value)
     return value

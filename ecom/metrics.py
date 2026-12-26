@@ -46,7 +46,7 @@ def comparison_days(store: Store) -> int | None:
 def _totals(store: Store, from_day: int, to_day: int) -> dict:
     row = store.query("overview", from_day=from_day, to_day=to_day).iloc[0]
     total = {key: int(row[key] or 0) for key in row.index if key != "revenue"}
-    total["revenue"] = None if pd.isna(row["revenue"]) else float(row["revenue"])
+    total["revenue"] = None if pd.isna(row["revenue"]) else round(float(row["revenue"]), 2)
     total["order_value"] = share(total["revenue"], total["orders"]) if total["revenue"] else None
     total["conversion"] = share(total["orders"], total["sessions"])
     return total
@@ -55,6 +55,7 @@ def _totals(store: Store, from_day: int, to_day: int) -> dict:
 def trends(store: Store) -> dict:
     dates = pd.date_range(store.first_day, periods=store.span_days)
     daily = store.query("daily").set_index("day_idx").reindex(range(store.span_days), fill_value=0)
+    daily["revenue"] = daily["revenue"].round(2)
     weekend = np.asarray(dates.day_of_week >= 5)
     orders = daily["orders"].to_numpy(float)
 
@@ -159,7 +160,7 @@ def categories(store: Store) -> dict:
             "views": int(totals.at[name, "views"]),
             "items": int(totals.at[name, "items"]),
             "purchases": int(totals.at[name, "purchases"]),
-            "revenue": None if pd.isna(totals.at[name, "revenue"]) else float(totals.at[name, "revenue"]),
+            "revenue": None if pd.isna(totals.at[name, "revenue"]) else round(float(totals.at[name, "revenue"]), 2),
             "journeys": 0,
             "traffic_share": 0.0,
             "intent_rate": None,
