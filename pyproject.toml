@@ -1,0 +1,18 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+filterwarnings = ["error::FutureWarning"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+ignore = [
+    "E501",  # the formatter wraps code; long texts may stay long
+    "RUF001", "RUF002", "RUF003",  # Chinese punctuation is intended
+]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["ecom.config.Settings", "ecom.simulate.SimConfig"]

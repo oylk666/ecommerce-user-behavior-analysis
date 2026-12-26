@@ -1,0 +1,8 @@
+* text=auto
+*.command text eol=lf
+*.bat text eol=crlf
+
+# Keep generated and third-party files out of the language statistics
+docs/index.html linguist-generated
+ecom/web/vendor/* linguist-vendored
+*.ipynb linguist-documentation

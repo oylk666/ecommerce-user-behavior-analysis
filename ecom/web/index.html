@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>电商用户行为分析</title>
+  <meta name="description" content="每条结论都经过检验的电商用户行为分析：漏斗、时间规律、类目、留存、RFM 分群和购买预测。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23cf2f36' d='M1 1h4v4H1z'/%3E%3Cpath fill='%23e0a30c' d='M6 1h4v4H6zM11 1h4v4h-4z'/%3E%3Cpath fill='%232e56c4' d='M1 6h4v4H1zM6 6h4v4H6zM11 6h4v4h-4zM1 11h4v4H1zM6 11h4v4H6zM11 11h4v4h-4z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="bar" id="bar"></header>
+  <main class="page" id="page" aria-live="polite"></main>
+  <div class="tip" id="tip" role="status" hidden></div>
+  <noscript>这个页面需要 JavaScript。 This page needs JavaScript.</noscript>
+  <!-- The local server delivers this file as it is. For the offline version, report.py puts the results here. -->
+  <script type="application/json" id="payload">{"live": true}</script>
+  <script src="vendor/echarts.common.min.js"></script>
+  <script src="text.js"></script>
+  <script src="charts.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
